@@ -12,6 +12,13 @@ export interface Nouveaute {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    version: "1.6.0", date: "Décembre 2026",
+    points: [
+      "L'appli existe aussi en module Odoo 19 (« Analyse offres ») : elle s'ouvre depuis Odoo, sans nouvelle connexion.",
+      "Dans Odoo, les données de l'appli sont enregistrées dans Odoo lui-même et l'accès se règle par les groupes « Analyse offres ».",
+    ],
+  },
+  {
     version: "1.5.0", date: "Novembre 2026",
     points: [
       "Analyse des campagnes : la date de commande (DC) et le CA facturé apparaissent dans le détail des commandes.",

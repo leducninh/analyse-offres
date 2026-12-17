@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_analyse_offres_root" name="Analyse offres" sequence="45"
+              web_icon="analyse_offres,static/description/icon.png"
+              groups="group_analyse_offres_user"/>
+
+    <menuitem id="menu_analyse_offres_app" name="Ouvrir l'appli" parent="menu_analyse_offres_root"
+              action="action_analyse_offres_app" sequence="1"/>
+
+    <menuitem id="menu_analyse_offres_donnees" name="Données" parent="menu_analyse_offres_root" sequence="10"/>
+    <menuitem id="menu_analyse_offre" parent="menu_analyse_offres_donnees" action="action_analyse_offre" sequence="1"/>
+    <menuitem id="menu_analyse_campagne" parent="menu_analyse_offres_donnees" action="action_analyse_campagne" sequence="2"/>
+    <menuitem id="menu_analyse_campagne_creee" parent="menu_analyse_offres_donnees" action="action_analyse_campagne_creee" sequence="3"/>
+    <menuitem id="menu_analyse_projet_kit" parent="menu_analyse_offres_donnees" action="action_analyse_projet_kit" sequence="4"/>
+    <menuitem id="menu_analyse_planning_produit" parent="menu_analyse_offres_donnees" action="action_analyse_planning_produit" sequence="5"/>
+    <menuitem id="menu_analyse_planning_quantite" parent="menu_analyse_offres_donnees" action="action_analyse_planning_quantite" sequence="6"/>
+    <menuitem id="menu_analyse_planning_historique" parent="menu_analyse_offres_donnees" action="action_analyse_planning_historique" sequence="7"/>
+
+    <menuitem id="menu_analyse_offres_admin" name="Administration" parent="menu_analyse_offres_root" sequence="20"
+              groups="group_analyse_offres_admin"/>
+    <menuitem id="menu_analyse_journal" parent="menu_analyse_offres_admin" action="action_analyse_journal" sequence="1"/>
+    <menuitem id="menu_analyse_parametre" parent="menu_analyse_offres_admin" action="action_analyse_parametre" sequence="2"/>
+    <menuitem id="menu_analyse_import_supabase" parent="menu_analyse_offres_admin" action="action_analyse_import_supabase" sequence="3"/>
+</odoo>

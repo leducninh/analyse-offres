@@ -11,6 +11,7 @@ import { buildSyntheseLogistique } from "@/lib/logistique";
 import { genereCA, estOpca, coutOpca, remiseAddLigne } from "@/lib/type-produit";
 
 import { C } from "@/lib/theme";
+import { appFetch } from "@/lib/api-client";
 const fmtEur = (n: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n || 0);
 const fmtNum = (n: number) => new Intl.NumberFormat("fr-FR").format(Math.round(n || 0));
 const fmtPct = (n: number) => `${(Math.round((n || 0) * 1000) / 10).toFixed(1)} %`;
@@ -243,7 +244,7 @@ export default function ApercuOffreScreen({ session, onToast, onGoAnalyse }: Pro
         const catalogue = await odoo.getAllProducts(session);
         payload.mapping = catalogue.map(p => ({ ref: p.ref, name: p.name, barcode: p.barcode, standardPrice: p.standardPrice, listPrice: p.listPrice, ppc: p.ppc, typProd: p.typProd }));
       } catch { /* mapping limité */ }
-      const res = await fetch("/api/export-template", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const res = await appFetch("/api/export-template", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Erreur ${res.status}`);
       const blob = await res.blob(); const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = `proposition_${(nom || "campagne").replace(/[^a-zA-Z0-9_-]+/g, "_")}.xlsx`; a.click(); URL.revokeObjectURL(url);
@@ -293,7 +294,7 @@ export default function ApercuOffreScreen({ session, onToast, onGoAnalyse }: Pro
         const catalogue = await odoo.getAllProducts(session);
         body.mapping = catalogue.map(p => ({ ref: p.ref, name: p.name, barcode: p.barcode, standardPrice: p.standardPrice, listPrice: p.listPrice, ppc: p.ppc, typProd: p.typProd }));
       } catch { /* mapping limité */ }
-      const res = await fetch("/api/export-multi", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const res = await appFetch("/api/export-multi", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Erreur ${res.status}`);
       const blob = await res.blob(); const url = URL.createObjectURL(blob);
       // Nom de fichier : année entière → campagnes_2027 ; sélection partielle → campagnes_2027_selection.

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- L'appli elle-même (plein écran, comme l'appli web). -->
+    <record id="action_analyse_offres_app" model="ir.actions.act_url">
+        <field name="name">Analyse offres</field>
+        <field name="url">/analyse-offres</field>
+        <field name="target">self</field>
+    </record>
+
+    <!-- ── Vues « données » : consultation / dépannage. L'édition courante se fait dans l'appli. ── -->
+    <record id="view_analyse_offre_list" model="ir.ui.view">
+        <field name="name">analyse.offre.list</field>
+        <field name="model">analyse.offre</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="label"/>
+                <field name="code_interne"/>
+                <field name="created_at"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_analyse_offre" model="ir.actions.act_window">
+        <field name="name">Offres (packs MEA)</field>
+        <field name="res_model">analyse.offre</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_analyse_campagne_list" model="ir.ui.view">
+        <field name="name">analyse.campagne.list</field>
+        <field name="model">analyse.campagne</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="nom"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+                <field name="created_at"/>
+                <field name="deleted_at" string="Corbeille"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_analyse_campagne" model="ir.actions.act_window">
+        <field name="name">Campagnes analysées</field>
+        <field name="res_model">analyse.campagne</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_analyse_campagne_creee_list" model="ir.ui.view">
+        <field name="name">analyse.campagne.creee.list</field>
+        <field name="model">analyse.campagne.creee</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="nom"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+                <field name="periode_debut"/>
+                <field name="periode_fin"/>
+                <field name="created_at"/>
+                <field name="deleted_at" string="Corbeille"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_analyse_campagne_creee" model="ir.actions.act_window">
+        <field name="name">Campagnes créées</field>
+        <field name="res_model">analyse.campagne.creee</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_analyse_projet_kit_list" model="ir.ui.view">
+        <field name="name">analyse.projet.kit.list</field>
+        <field name="model">analyse.projet.kit</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="nom"/>
+                <field name="ref_finale"/>
+                <field name="qty_kits"/>
+                <field name="date_lancement"/>
+                <field name="date_esat"/>
+                <field name="status"/>
+                <field name="user_login"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_analyse_projet_kit" model="ir.actions.act_window">
+        <field name="name">Projets kits</field>
+        <field name="res_model">analyse.projet.kit</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_analyse_planning_produit_list" model="ir.ui.view">
+        <field name="name">analyse.planning.produit.list</field>
+        <field name="model">analyse.planning.produit</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="ref"/>
+                <field name="material_text"/>
+                <field name="material_id"/>
+                <field name="product_range"/>
+                <field name="package_size"/>
+                <field name="content"/>
+                <field name="tray_quantity"/>
+                <field name="conso_moyenne"/>
+                <field name="actif"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_analyse_planning_produit" model="ir.actions.act_window">
+        <field name="name">Planning : produits</field>
+        <field name="res_model">analyse.planning.produit</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_analyse_planning_quantite_list" model="ir.ui.view">
+        <field name="name">analyse.planning.quantite.list</field>
+        <field name="model">analyse.planning.quantite</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="ref"/>
+                <field name="mois"/>
+                <field name="quantite"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_analyse_planning_quantite" model="ir.actions.act_window">
+        <field name="name">Planning : quantités</field>
+        <field name="res_model">analyse.planning.quantite</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_analyse_planning_historique_list" model="ir.ui.view">
+        <field name="name">analyse.planning.historique.list</field>
+        <field name="model">analyse.planning.historique</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="modifie_le"/>
+                <field name="modifie_par"/>
+                <field name="ref"/>
+                <field name="produit_label"/>
+                <field name="mois"/>
+                <field name="ancienne_qte"/>
+                <field name="nouvelle_qte"/>
+                <field name="variation"/>
+                <field name="raison"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_analyse_planning_historique" model="ir.actions.act_window">
+        <field name="name">Planning : historique</field>
+        <field name="res_model">analyse.planning.historique</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ── Journal des modifications ── -->
+    <record id="view_analyse_journal_list" model="ir.ui.view">
+        <field name="name">analyse.journal.list</field>
+        <field name="model">analyse.journal</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="cree_le"/>
+                <field name="utilisateur"/>
+                <field name="table_cible"/>
+                <field name="action"/>
+                <field name="objet_nom"/>
+                <field name="objet_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_analyse_journal_form" model="ir.ui.view">
+        <field name="name">analyse.journal.form</field>
+        <field name="model">analyse.journal</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="cree_le"/>
+                            <field name="utilisateur"/>
+                            <field name="login"/>
+                        </group>
+                        <group>
+                            <field name="table_cible"/>
+                            <field name="action"/>
+                            <field name="objet_nom"/>
+                            <field name="objet_id"/>
+                        </group>
+                    </group>
+                    <group string="Avant"><field name="avant_texte" nolabel="1" colspan="2"/></group>
+                    <group string="Après"><field name="apres_texte" nolabel="1" colspan="2"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_analyse_journal_search" model="ir.ui.view">
+        <field name="name">analyse.journal.search</field>
+        <field name="model">analyse.journal</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="objet_nom"/>
+                <field name="utilisateur"/>
+                <field name="table_cible"/>
+                <field name="action"/>
+                <group>
+                    <filter name="par_utilisateur" string="Utilisateur" context="{'group_by': 'utilisateur'}"/>
+                    <filter name="par_table" string="Table" context="{'group_by': 'table_cible'}"/>
+                    <filter name="par_action" string="Action" context="{'group_by': 'action'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_analyse_journal" model="ir.actions.act_window">
+        <field name="name">Journal des modifications</field>
+        <field name="res_model">analyse.journal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_analyse_parametre_list" model="ir.ui.view">
+        <field name="name">analyse.parametre.list</field>
+        <field name="model">analyse.parametre</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="cle"/>
+                <field name="updated_at"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_analyse_parametre" model="ir.actions.act_window">
+        <field name="name">Paramètres partagés</field>
+        <field name="res_model">analyse.parametre</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

@@ -1,5 +1,6 @@
 // Client Supabase léger — passe par la passerelle serveur /api/db (aucune clé côté navigateur).
-const SUPABASE_URL = '/api/db'
+import { DB_BASE } from '@/lib/runtime'
+const SUPABASE_URL = DB_BASE
 
 function odooSessionId(): string {
   try { return JSON.parse(localStorage.getItem('ao_session') || 'null')?.sessionId || '' } catch { return '' }

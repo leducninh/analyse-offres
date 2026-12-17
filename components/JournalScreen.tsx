@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useState } from "react";
 import * as odoo from "@/lib/odoo";
 import { C } from "@/lib/theme";
+import { appFetch } from "@/lib/api-client";
 
 interface Ligne {
   id: number; cree_le: string; utilisateur: string; login: string;
@@ -32,7 +33,7 @@ const ACTIONS: Record<string, { label: string; couleur: string; fond: string }> 
 
 const sessionId = () => { try { return JSON.parse(localStorage.getItem("ao_session") || "null")?.sessionId || ""; } catch { return ""; } };
 export async function accesJournal(): Promise<boolean> {
-  try { const r = await fetch("/api/journal?acces=1", { headers: { "x-odoo-session": sessionId() } }); return r.ok && (await r.json()).acces === true; }
+  try { const r = await appFetch("/api/journal?acces=1", { headers: { "x-odoo-session": sessionId() } }); return r.ok && (await r.json()).acces === true; }
   catch { return false; }
 }
 
@@ -94,7 +95,7 @@ export default function JournalScreen({ onToast }: { session: odoo.OdooSession; 
       try {
         const p = new URLSearchParams({ limit: "500" });
         if (login) p.set("login", login); if (table) p.set("table", table); if (action) p.set("action", action); if (q.trim()) p.set("q", q.trim());
-        const r = await fetch(`/api/journal?${p}`, { headers: { "x-odoo-session": sessionId() } });
+        const r = await appFetch(`/api/journal?${p}`, { headers: { "x-odoo-session": sessionId() } });
         const j = await r.json();
         if (!r.ok) throw new Error(j.error || `Erreur ${r.status}`);
         setLignes(j.lignes); setUtilisateurs(j.utilisateurs);

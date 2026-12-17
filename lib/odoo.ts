@@ -1,9 +1,39 @@
 // lib/odoo.ts — Analyse Offres
+import { MODE_ODOO } from "@/lib/runtime";
 
 export interface OdooConfig { url: string; db: string; }
 export interface OdooSession { uid: number; name: string; login: string; sessionId: string; config: OdooConfig; }
 
+/** Appel JSON-RPC direct à l'Odoo qui sert la page (mode module : cookie de session du navigateur). */
+async function rpcDirect(endpoint: string, params: any) {
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "same-origin",
+    body: JSON.stringify({ jsonrpc: "2.0", method: "call", id: Date.now(), params }),
+  });
+  if (res.status === 401 || res.status === 403 || res.redirected) throw new Error("Session Odoo expirée, recharge la page");
+  const data = await res.json().catch(() => null);
+  if (!data) throw new Error(`Erreur ${res.status}`);
+  if (data.error) throw new Error(data.error.data?.message || data.error.message || "Erreur Odoo");
+  return { result: data.result, sessionId: "" };
+}
+
+/** Mode module : session de l'utilisateur déjà connecté à Odoo (pas d'écran de connexion). */
+export async function sessionCourante(): Promise<OdooSession> {
+  const { result } = await rpcDirect("/web/session/get_session_info", {});
+  if (!result || !result.uid) throw new Error("Non connecté");
+  return {
+    uid: result.uid,
+    name: result.name || result.username || "",
+    login: String(result.username || "").toLowerCase(),
+    sessionId: "",
+    config: { url: window.location.origin, db: result.db || "" },
+  };
+}
+
 async function rpc(config: OdooConfig, endpoint: string, params: any, sessionId?: string) {
+  if (MODE_ODOO) return rpcDirect(endpoint, params);
   const res = await fetch("/api/odoo/proxy", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Clients exclus de l'analyse (comptes de réservation…), modifiable depuis l'appli. -->
+    <record id="parametre_clients_exclus" model="analyse.parametre">
+        <field name="cle">clients_exclus</field>
+        <field name="valeur" eval="['Réservation']"/>
+    </record>
+</odoo>

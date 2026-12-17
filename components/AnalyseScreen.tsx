@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
 import { C } from "@/lib/theme";
+import { appFetch } from "@/lib/api-client";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface Offre { id: string; code: string; label: string; produits: string[]; codeInterne?: string; }
@@ -190,7 +191,7 @@ async function exportToExcel(results: OffreAnalyse[], catchalls: CatchallResult[
   setExporting(true);
   try {
     const payload = { results:results.filter(r=>!r.loading&&!r.error).map(r=>({offre:r.offre,caTotal:r.caTotal,qtyTotal:r.qtyTotal,produits:r.produits,delegues:r.delegues,debugOrders:r.debugOrders??[]})), catchalls:catchalls.filter(c=>!c.loading&&c.data).map(c=>({codeInterne:c.codeInterne,data:c.data})) };
-    const res = await fetch("/api/export-excel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const res = await appFetch("/api/export-excel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
     if (!res.ok) throw new Error(`Erreur ${res.status}`);
     const blob = await res.blob();
     const url = URL.createObjectURL(blob);
