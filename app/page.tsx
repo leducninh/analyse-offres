@@ -6,6 +6,8 @@ import CreerCampagneScreen from "@/components/CreerCampagneScreen";
 import JournalScreen, { accesJournal } from "@/components/JournalScreen";
 import ApercuOffreScreen from "@/components/ApercuOffreScreen";
 import ProjetScreen from "@/components/ProjetScreen";
+import NouveautesModal from "@/components/NouveautesModal";
+import { APP_VERSION } from "@/lib/nouveautes";
 
 // ── Design tokens (palette centralisée) ───────────────────────────────────────
 import { D } from "@/lib/theme";
@@ -145,6 +147,7 @@ export default function Home() {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState<AppView>("hub");
+  const [showNouveautes, setShowNouveautes] = useState(false);
   // Brouillon de campagne transféré depuis l'analyse (préco N+1) vers "Créer une campagne".
   // Journal des modifications : entrée visible seulement si l'utilisateur y a droit (serveur).
   const [journalOk, setJournalOk] = useState(false);
@@ -208,7 +211,16 @@ export default function Home() {
               {loading ? <><span style={{ width: 14, height: 14, borderRadius: "50%", border: "2px solid rgba(255,255,255,0.3)", borderTopColor: "#fff", display: "inline-block", animation: "spin 0.7s linear infinite" }} />Connexion…</> : "Se connecter"}
             </button>
           </form>
+          <div style={{ marginTop: 18, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 12, color: "#6b7080" }}>
+            {APP_VERSION && <span>Version {APP_VERSION}</span>}
+            {APP_VERSION && <span aria-hidden="true">·</span>}
+            <button type="button" onClick={() => setShowNouveautes(true)}
+              style={{ background: "transparent", border: "none", padding: 0, cursor: "pointer", fontSize: 12, fontFamily: "inherit", color: "#9aa3e6", textDecoration: "underline", textUnderlineOffset: 3 }}>
+              Nouveautés
+            </button>
+          </div>
         </div>
+        {showNouveautes && <NouveautesModal onClose={() => setShowNouveautes(false)} />}
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
       </div>
     );

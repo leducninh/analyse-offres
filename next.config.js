@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Numéro de version affiché sur la page de connexion (source unique : package.json).
+  env: { NEXT_PUBLIC_APP_VERSION: require("./package.json").version },
 
   async headers() {
     return [
