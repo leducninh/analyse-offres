@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_analyse_offres_root" name="Analyse offres" sequence="45"
-              web_icon="analyse_offres,static/description/icon.png"
+              web_icon="wala_analyse_MEA,static/description/icon.png"
               groups="group_analyse_offres_user"/>
 
     <menuitem id="menu_analyse_offres_app" name="Ouvrir l'appli" parent="menu_analyse_offres_root"

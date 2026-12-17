@@ -10,8 +10,8 @@ from odoo.tools import file_open
 from ..models import tables
 
 _logger = logging.getLogger(__name__)
-GROUPE_USER = "analyse_offres.group_analyse_offres_user"
-GROUPE_ADMIN = "analyse_offres.group_analyse_offres_admin"
+GROUPE_USER = "wala_analyse_MEA.group_analyse_offres_user"
+GROUPE_ADMIN = "wala_analyse_MEA.group_analyse_offres_admin"
 
 
 def _json(data, status=200):
@@ -36,7 +36,7 @@ class AnalyseOffresController(http.Controller):
                 "<h3 style='font-family:sans-serif'>Accès refusé : demandez à un administrateur "
                 "le groupe « Analyse offres / Utilisateur ».</h3><p><a href='/odoo'>Retour à Odoo</a></p>",
                 headers=[("Content-Type", "text/html; charset=utf-8")], status=403)
-        with file_open("analyse_offres/static/app/index.html", "rb") as f:
+        with file_open("wala_analyse_MEA/static/app/index.html", "rb") as f:
             html = f.read()
         return request.make_response(html, headers=[
             ("Content-Type", "text/html; charset=utf-8"),
@@ -49,7 +49,7 @@ class AnalyseOffresController(http.Controller):
     def gabarit(self, **kw):
         if not request.env.user.has_group(GROUPE_USER):
             return _erreur("Accès refusé", 403)
-        with file_open("analyse_offres/data/templates/proposition-template-v2.xlsx", "rb") as f:
+        with file_open("wala_analyse_MEA/data/templates/proposition-template-v2.xlsx", "rb") as f:
             contenu = f.read()
         return request.make_response(contenu, headers=[
             ("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),

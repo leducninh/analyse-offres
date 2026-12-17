@@ -2,9 +2,9 @@
 const version = require("./package.json").version;
 
 // Build pour le module Odoo (npm run build:odoo) : export statique servi par Odoo sous
-// /analyse_offres/static/app. Les routes /api sont mises de côté pendant ce build (scripts/build-odoo.sh) :
+// /wala_analyse_MEA/static/app. Les routes /api sont mises de côté pendant ce build (scripts/build-odoo.sh) :
 // en mode Odoo, le navigateur parle directement à Odoo et génère les Excel lui-même.
-const ODOO_BASE = "/analyse_offres/static/app";
+const ODOO_BASE = "/wala_analyse_MEA/static/app";
 if (process.env.NEXT_PUBLIC_MODE === "odoo") {
   module.exports = {
     reactStrictMode: true,

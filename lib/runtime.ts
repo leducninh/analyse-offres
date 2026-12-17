@@ -1,6 +1,6 @@
 // lib/runtime.ts — Mode d'exécution de l'appli.
 //  - « web »  : appli Next.js autonome (Vercel), données Supabase via /api/db, Odoo via le proxy.
-//  - « odoo » : appli embarquée dans le module Odoo « analyse_offres » (build statique) :
+//  - « odoo » : appli embarquée dans le module Odoo « wala_analyse_MEA » (build statique) :
 //               session Odoo du navigateur, appels Odoo directs (même origine), données dans
 //               les modèles du module via /analyse_offres/db, exports Excel générés dans le navigateur.
 // Le mode est figé au build (NEXT_PUBLIC_MODE=odoo, voir « npm run build:odoo »).

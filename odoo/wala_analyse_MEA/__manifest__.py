@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "Analyse offres (Dr. Hauschka)",
+    "name": "Wala analyse MEA",
     "summary": "Analyse des campagnes MEA, création de campagnes, aperçu offre, projets kits et planning",
     "description": """
 Reprise dans Odoo de l'appli web « analyse-offres » :

@@ -1,4 +1,4 @@
-# Analyse offres — module Odoo 19
+# wala_analyse_MEA — module Odoo 19 « Analyse offres »
 
 Reprise dans Odoo de l'appli web `analyse-offres` (Next.js). Mêmes écrans, mêmes calculs,
 mêmes exports Excel :
@@ -61,7 +61,7 @@ L'interface se modifie dans le dépôt de l'appli (dossiers `app`, `components`,
 
 ```bash
 npm ci
-npm run build:odoo   # reconstruit odoo/analyse_offres/static/app
+npm run build:odoo   # reconstruit odoo/wala_analyse_MEA/static/app
 ```
 
 Committer `static/app`, monter la version dans `__manifest__.py`, puis mettre à jour le module.
