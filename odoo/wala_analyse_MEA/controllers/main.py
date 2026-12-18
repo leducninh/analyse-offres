@@ -34,7 +34,7 @@ class AnalyseOffresController(http.Controller):
         if not request.env.user.has_group(GROUPE_USER):
             return request.make_response(
                 "<h3 style='font-family:sans-serif'>Accès refusé : demandez à un administrateur "
-                "le groupe « Analyse offres / Utilisateur ».</h3><p><a href='/odoo'>Retour à Odoo</a></p>",
+                "le groupe « METRIKA / Utilisateur ».</h3><p><a href='/odoo'>Retour à Odoo</a></p>",
                 headers=[("Content-Type", "text/html; charset=utf-8")], status=403)
         with file_open("wala_analyse_MEA/static/app/index.html", "rb") as f:
             html = f.read()

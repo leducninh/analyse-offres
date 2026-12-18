@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="module_category_analyse_offres" model="ir.module.category">
-        <field name="name">Analyse offres</field>
+        <field name="name">METRIKA</field>
         <field name="sequence">60</field>
     </record>
 
     <record id="res_groups_privilege_analyse_offres" model="res.groups.privilege">
-        <field name="name">Analyse offres</field>
+        <field name="name">METRIKA</field>
         <field name="category_id" ref="module_category_analyse_offres"/>
     </record>
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_analyse_offres_root" name="Analyse offres" sequence="45"
+    <menuitem id="menu_analyse_offres_root" name="METRIKA" sequence="45"
               web_icon="wala_analyse_MEA,static/description/icon.png"
               groups="group_analyse_offres_user"/>
 

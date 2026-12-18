@@ -1,4 +1,4 @@
-# wala_analyse_MEA — module Odoo 19 « Analyse offres »
+# wala_analyse_MEA — module Odoo 19 « METRIKA »
 
 Reprise dans Odoo de l'appli web `analyse-offres` (Next.js). Mêmes écrans, mêmes calculs,
 mêmes exports Excel :

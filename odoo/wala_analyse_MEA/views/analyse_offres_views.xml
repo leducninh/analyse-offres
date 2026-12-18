@@ -2,7 +2,7 @@
 <odoo>
     <!-- L'appli elle-même (plein écran, comme l'appli web). -->
     <record id="action_analyse_offres_app" model="ir.actions.act_url">
-        <field name="name">Analyse offres</field>
+        <field name="name">METRIKA</field>
         <field name="url">/analyse-offres</field>
         <field name="target">self</field>
     </record>
