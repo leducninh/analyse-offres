@@ -12,6 +12,12 @@ export interface Nouveaute {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    version: "1.6.3", date: "Décembre 2026",
+    points: [
+      "Module Odoo : l'appli s'appelle METRIKA (nom dans Odoo, icône, en-tête et titre de l'onglet).",
+    ],
+  },
+  {
     version: "1.6.2", date: "Décembre 2026",
     points: [
       "Module Odoo : le bouton « Déconnexion » est retiré de l'appli (la session est celle d'Odoo).",

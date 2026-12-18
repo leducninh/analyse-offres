@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "ANALYSE",
+  title: process.env.NEXT_PUBLIC_MODE === "odoo" ? "METRIKA" : "ANALYSE",
   description: "Plateforme d'analyse commerciale Odoo",
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
