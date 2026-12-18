@@ -12,6 +12,13 @@ export interface Nouveaute {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    version: "1.6.2", date: "Décembre 2026",
+    points: [
+      "Module Odoo : le bouton « Déconnexion » est retiré de l'appli (la session est celle d'Odoo).",
+      "Module Odoo : l'import Supabase corrige ou laisse vides les dates mal saisies et liste les données à vérifier.",
+    ],
+  },
+  {
     version: "1.6.1", date: "Décembre 2026",
     points: [
       "Module Odoo : les administrateurs Odoo sont automatiquement administrateurs de l'appli.",
