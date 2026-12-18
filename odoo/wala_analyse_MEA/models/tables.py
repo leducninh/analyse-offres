@@ -108,6 +108,36 @@ def vers_odoo(typ, val):
     return str(val)
 
 
+def reparer_date(typ, val):
+    """Import : (valeur utilisable, None) si la date est lisible ; sinon tente une correction évidente.
+
+    Renvoie (valeur_corrigée_ou_None, message) où message décrit l'anomalie (None si aucune).
+    Correction évidente : année à 5 chiffres dont une seule lecture donne 2000-2099 (« 22027 » → 2027),
+    mois/jour sur un chiffre complétés. Sinon la date est laissée vide.
+    """
+    try:
+        vers_odoo(typ, val)
+        return val, None
+    except (ValueError, TypeError):
+        pass
+    brut = str(val).strip()
+    m = re.match(r"^(\d{4,6})-(\d{1,2})-(\d{1,2})(.*)$", brut)
+    if m:
+        an, mois, jour, reste = m.groups()
+        candidats = {an}
+        if len(an) > 4:
+            candidats = {an[:i] + an[i + 1:] for i in range(len(an))} if len(an) == 5 else set()
+        annees = sorted({c for c in candidats if len(c) == 4 and 2000 <= int(c) <= 2099})
+        if len(annees) == 1:
+            essai = f"{annees[0]}-{int(mois):02d}-{int(jour):02d}" + (reste if typ == "datetime" else "")
+            try:
+                vers_odoo(typ, essai)
+                return essai, f"corrigée en {essai[:10]}"
+            except (ValueError, TypeError):
+                pass
+    return None, "illisible, laissée vide"
+
+
 def vers_appli(typ, val):
     """Valeur de l'ORM → valeur JSON renvoyée à l'appli (format Supabase)."""
     if typ == "jsonl":
