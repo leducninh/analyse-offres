@@ -12,6 +12,33 @@ export interface Nouveaute {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    version: "1.6.3", date: "Décembre 2026",
+    points: [
+      "Module Odoo : l'appli s'appelle METRIKA (nom dans Odoo, icône, en-tête et titre de l'onglet).",
+    ],
+  },
+  {
+    version: "1.6.2", date: "Décembre 2026",
+    points: [
+      "Module Odoo : le bouton « Déconnexion » est retiré de l'appli (la session est celle d'Odoo).",
+      "Module Odoo : l'import Supabase corrige ou laisse vides les dates mal saisies et liste les données à vérifier.",
+    ],
+  },
+  {
+    version: "1.6.1", date: "Décembre 2026",
+    points: [
+      "Module Odoo : les administrateurs Odoo sont automatiquement administrateurs de l'appli.",
+      "Module Odoo : bouton « Importer depuis Supabase » dans l'appli pour les administrateurs.",
+    ],
+  },
+  {
+    version: "1.6.0", date: "Décembre 2026",
+    points: [
+      "L'appli existe aussi en module Odoo 19 (« Analyse offres ») : elle s'ouvre depuis Odoo, sans nouvelle connexion.",
+      "Dans Odoo, les données de l'appli sont enregistrées dans Odoo lui-même et l'accès se règle par les groupes « Analyse offres ».",
+    ],
+  },
+  {
     version: "1.5.0", date: "Novembre 2026",
     points: [
       "Analyse des campagnes : la date de commande (DC) et le CA facturé apparaissent dans le détail des commandes.",

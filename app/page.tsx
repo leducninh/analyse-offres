@@ -8,6 +8,7 @@ import ApercuOffreScreen from "@/components/ApercuOffreScreen";
 import ProjetScreen from "@/components/ProjetScreen";
 import NouveautesModal from "@/components/NouveautesModal";
 import { APP_VERSION } from "@/lib/nouveautes";
+import { MODE_ODOO, asset } from "@/lib/runtime";
 
 // ── Design tokens (palette centralisée) ───────────────────────────────────────
 import { D } from "@/lib/theme";
@@ -155,6 +156,13 @@ export default function Home() {
   const [transferDraft, setTransferDraft] = useState<import("@/lib/create-campaign").CampagneCreee | null>(null);
 
   useEffect(() => {
+    if (MODE_ODOO) {
+      // Module Odoo : l'utilisateur est déjà connecté à Odoo, on reprend sa session.
+      odoo.sessionCourante()
+        .then(s => { saveSession(s); setSession(s); setReady(true); })
+        .catch(() => { window.location.href = `/web/login?redirect=${encodeURIComponent("/analyse-offres")}`; });
+      return;
+    }
     const cfg = loadCfg();
     if (cfg) { setUrl(cfg.url); setDb(cfg.db); setLogin(cfg.login); }
     const sess = loadSession();
@@ -178,7 +186,11 @@ export default function Home() {
     finally { setLoading(false); }
   };
 
-  const handleLogout = () => { clearSession(); setSession(null); setPassword(""); setView("hub"); };
+  const handleLogout = () => {
+    clearSession();
+    if (MODE_ODOO) { window.location.href = "/web/session/logout?redirect=/web/login"; return; }
+    setSession(null); setPassword(""); setView("hub");
+  };
 
   if (!ready) return null;
 
@@ -189,8 +201,8 @@ export default function Home() {
         <div style={{ width: "100%", maxWidth: 380 }}>
           <div style={{ textAlign: "center", marginBottom: 32 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-drhauschka-blanc.png" alt="Dr. Hauschka" width={56} height={56} style={{ display: "block", margin: "0 auto 18px", objectFit: "contain" }} />
-            <div style={{ fontSize: 24, fontWeight: 800, color: "#fff", letterSpacing: "-0.02em" }}>ANALYSE</div>
+            <img src={asset(MODE_ODOO ? "/metrika-icon.png" : "/logo-drhauschka-blanc.png")} alt={MODE_ODOO ? "METRIKA" : "Dr. Hauschka"} width={56} height={56} style={{ display: "block", margin: "0 auto 18px", objectFit: "contain", borderRadius: MODE_ODOO ? 12 : 0 }} />
+            <div style={{ fontSize: 24, fontWeight: 800, color: "#fff", letterSpacing: "-0.02em" }}>{MODE_ODOO ? "METRIKA" : "ANALYSE"}</div>
             <div style={{ fontSize: 13, color: D.sidebarText, marginTop: 6 }}>Dr. Hauschka · Connexion à votre instance Odoo</div>
           </div>
           <form onSubmit={handleLogin} style={{ background: "#262933", borderRadius: 16, padding: "28px 24px", border: "1px solid #3a3d47", display: "flex", flexDirection: "column", gap: 14 }}>
@@ -250,9 +262,9 @@ export default function Home() {
           <button onClick={() => setView("hub")} style={{ display: "flex", alignItems: "center", gap: 10, background: "transparent", border: "none", cursor: "pointer", padding: 0, width: "100%", textAlign: "left" as const }}>
             {/* Symbole Dr. Hauschka détouré, version blanche pour le fond sombre */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-drhauschka-blanc.png" alt="Dr. Hauschka" width={30} height={30} style={{ opacity: 0.94, flexShrink: 0, display: "block", objectFit: "contain" }} />
+            <img src={asset(MODE_ODOO ? "/metrika-icon.png" : "/logo-drhauschka-blanc.png")} alt={MODE_ODOO ? "METRIKA" : "Dr. Hauschka"} width={30} height={30} style={{ opacity: MODE_ODOO ? 1 : 0.94, flexShrink: 0, display: "block", objectFit: "contain", borderRadius: MODE_ODOO ? 7 : 0 }} />
             <div style={{ borderLeft: "1px solid #33363f", paddingLeft: 10 }}>
-              <div style={{ fontSize: 13.5, fontWeight: 700, color: "#f2f2f4", letterSpacing: "0.03em" }}>ANALYSE</div>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: "#f2f2f4", letterSpacing: "0.03em" }}>{MODE_ODOO ? "METRIKA" : "ANALYSE"}</div>
               <div style={{ fontSize: 10, color: "#6b7080", marginTop: 1, letterSpacing: "0.02em" }}>Dr. Hauschka · Campagnes</div>
             </div>
           </button>
@@ -289,10 +301,32 @@ export default function Home() {
         <div style={{ padding: "12px 14px", borderTop: "1px solid #262933" }}>
           <div style={{ fontSize: 12, fontWeight: 600, color: "#c9cbd2", marginBottom: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const }}>{session.name}</div>
           <div style={{ fontSize: 11, color: "#475569", marginBottom: 10, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const }}>{session.config.url.replace(/^https?:\/\//, "")}</div>
+          {MODE_ODOO && (
+            <>
+              {journalOk && (
+                <a href="/odoo/action-wala_analyse_MEA.action_analyse_import_supabase" style={{ width: "100%", marginBottom: 6, padding: "7px 10px", border: "1px solid #3a3d47", borderRadius: 7, fontSize: 12, fontWeight: 600, color: "#9aa3e6", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                  ⇪ Importer depuis Supabase
+                </a>
+              )}
+              <a href="/odoo" style={{ width: "100%", marginBottom: 6, padding: "7px 10px", border: "1px solid #3a3d47", borderRadius: 7, fontSize: 12, fontWeight: 600, color: "#9aa3e6", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                ← Retour à Odoo
+              </a>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 11, color: "#6b7080", marginBottom: 8 }}>
+                {APP_VERSION && <span>Version {APP_VERSION}</span>}
+                {APP_VERSION && <span aria-hidden="true">·</span>}
+                <button type="button" onClick={() => setShowNouveautes(true)}
+                  style={{ background: "transparent", border: "none", padding: 0, cursor: "pointer", fontSize: 11, fontFamily: "inherit", color: "#9aa3e6", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                  Nouveautés
+                </button>
+              </div>
+            </>
+          )}
+          {!MODE_ODOO && (
           <button onClick={handleLogout} style={{ width: "100%", padding: "7px 10px", background: "transparent", border: "1px solid #3a3d47", borderRadius: 7, cursor: "pointer", fontSize: 12, fontWeight: 600, color: "#64748b", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             Déconnexion
           </button>
+          )}
         </div>
       </aside>
 
@@ -306,6 +340,7 @@ export default function Home() {
         {view === "projets" && <ProjetScreen session={session} onToast={showToast} />}
       </main>
 
+      {showNouveautes && <NouveautesModal onClose={() => setShowNouveautes(false)} />}
       <style>{`* { box-sizing: border-box; } body { -webkit-font-smoothing: antialiased; } @keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );

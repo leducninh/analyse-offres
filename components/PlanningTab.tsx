@@ -4,6 +4,7 @@ import * as sb from "@/lib/supabase-planning"
 
 // ── Couleurs (cohérentes avec le reste de l'app) ──────────────────────────────
 import { C } from "@/lib/theme";
+import { appFetch } from "@/lib/api-client";
 
 const MONTH_SHORT = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc']
 const MONTH_FR    = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre']
@@ -189,7 +190,7 @@ export default function PlanningTab({ onToast }: Props) {
     setExporting(true)
     try {
       const sessionId = (() => { try { return JSON.parse(localStorage.getItem('ao_session') || 'null')?.sessionId || '' } catch { return '' } })()
-      const res = await fetch(`/api/export-planning?year=${year}`, { headers: { 'x-odoo-session': sessionId } })
+      const res = await appFetch(`/api/export-planning?year=${year}`, { headers: { 'x-odoo-session': sessionId } })
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Erreur ${res.status}`)
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)

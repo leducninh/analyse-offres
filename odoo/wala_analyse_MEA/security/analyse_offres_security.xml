@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_analyse_offres" model="ir.module.category">
+        <field name="name">METRIKA</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="res_groups_privilege_analyse_offres" model="res.groups.privilege">
+        <field name="name">METRIKA</field>
+        <field name="category_id" ref="module_category_analyse_offres"/>
+    </record>
+
+    <!-- Utilisateur : accès à l'appli (les 4 outils, le planning, les exports). -->
+    <record id="group_analyse_offres_user" model="res.groups">
+        <field name="name">Utilisateur</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_analyse_offres"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Administrateur : en plus, journal des modifications, fichier debug de l'analyse,
+         import des données Supabase. Remplace la liste JOURNAL_ADMINS de l'appli web. -->
+    <record id="group_analyse_offres_admin" model="res.groups">
+        <field name="name">Administrateur</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_analyse_offres"/>
+        <field name="implied_ids" eval="[(4, ref('group_analyse_offres_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Les administrateurs Odoo (Paramètres) sont automatiquement administrateurs de l'appli :
+         sinon, sur une base existante, personne ne voit le menu Administration après l'installation. -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_analyse_offres_admin'))]"/>
+    </record>
+</odoo>

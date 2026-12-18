@@ -12,6 +12,7 @@ import { loadCampagnesCreees, upsertCampagneCreee, deleteCampagneCreee, loadCamp
 import { buildSyntheseLogistique } from "@/lib/logistique";
 
 import { C } from "@/lib/theme";
+import { appFetch } from "@/lib/api-client";
 const fmtNum = (n: number) => new Intl.NumberFormat("fr-FR").format(Math.round(n || 0));
 
 interface Props {
@@ -363,7 +364,7 @@ export default function CreerCampagneScreen({ session, onToast, initialDraft, on
       } catch { /* si le catalogue échoue, le Mapping se limite aux articles de la campagne */ }
       // Synthèse logistique (réf × mois) de cette campagne → onglet dans le même fichier.
       payload.logistique = buildSyntheseLogistique([camp]);
-      const res = await fetch("/api/export-template", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const res = await appFetch("/api/export-template", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Erreur ${res.status}`);
       const blob = await res.blob(); const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = `proposition_${(camp.nom || "campagne").replace(/[^a-zA-Z0-9_-]+/g, "_")}.xlsx`; a.click(); URL.revokeObjectURL(url);
@@ -398,7 +399,7 @@ export default function CreerCampagneScreen({ session, onToast, initialDraft, on
         const catalogue = await odoo.getAllProducts(session);
         mapping = catalogue.map(p => ({ ref: p.ref, name: p.name, barcode: p.barcode, standardPrice: p.standardPrice, listPrice: p.listPrice, ppc: p.ppc, typProd: p.typProd }));
       } catch { /* prix limités aux articles des campagnes */ }
-      const res = await fetch("/api/export-multi", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campagnes, logistique, mapping }) });
+      const res = await appFetch("/api/export-multi", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campagnes, logistique, mapping }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Erreur ${res.status}`);
       const blob = await res.blob(); const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = `campagnes_annee.xlsx`; a.click(); URL.revokeObjectURL(url);

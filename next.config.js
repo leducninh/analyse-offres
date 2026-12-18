@@ -1,8 +1,24 @@
 /** @type {import('next').NextConfig} */
+const version = require("./package.json").version;
+
+// Build pour le module Odoo (npm run build:odoo) : export statique servi par Odoo sous
+// /wala_analyse_MEA/static/app. Les routes /api sont mises de côté pendant ce build (scripts/build-odoo.sh) :
+// en mode Odoo, le navigateur parle directement à Odoo et génère les Excel lui-même.
+const ODOO_BASE = "/wala_analyse_MEA/static/app";
+if (process.env.NEXT_PUBLIC_MODE === "odoo") {
+  module.exports = {
+    reactStrictMode: true,
+    output: "export",
+    basePath: ODOO_BASE,
+    trailingSlash: true,
+    images: { unoptimized: true },
+    env: { NEXT_PUBLIC_APP_VERSION: version, NEXT_PUBLIC_BASE_PATH: ODOO_BASE },
+  };
+} else {
 const nextConfig = {
   reactStrictMode: true,
   // Numéro de version affiché sur la page de connexion (source unique : package.json).
-  env: { NEXT_PUBLIC_APP_VERSION: require("./package.json").version },
+  env: { NEXT_PUBLIC_APP_VERSION: version },
 
   async headers() {
     return [
@@ -28,3 +44,4 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
+}

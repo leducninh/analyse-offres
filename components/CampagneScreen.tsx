@@ -10,6 +10,7 @@ import { precoToCampagne } from "@/lib/create-campaign";
 import { ChartCard, HBarChart, PieChart, SplitBar, fmtEurShort } from "./CampagneCharts";
 
 import { C } from "@/lib/theme";
+import { appFetch } from "@/lib/api-client";
 const fmtEur = (n: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n || 0);
 const fmtNum = (n: number) => new Intl.NumberFormat("fr-FR").format(n || 0);
 // Date Odoo "YYYY-MM-DD" (ou datetime) → "JJ/MM/AAAA".
@@ -340,7 +341,7 @@ export default function CampagneScreen({ session, onToast, onTransferToCreer }: 
     setDebugDispo(false);
     try {
       const sessionId = (() => { try { return JSON.parse(localStorage.getItem("ao_session") || "null")?.sessionId || ""; } catch { return ""; } })();
-      const res = await fetch("/api/export-debug", {
+      const res = await appFetch("/api/export-debug", {
         method: "POST", headers: { "Content-Type": "application/json", "x-odoo-session": sessionId },
         body: JSON.stringify({
           nom: selected.nom, caTotal: result.caTotal, margeTotal: result.margeTotal, lignes: result.debug, exclus,
@@ -418,7 +419,7 @@ export default function CampagneScreen({ session, onToast, onTransferToCreer }: 
     setExporting(true);
     try {
       const filterLabel = FILTERS.find(f => f[0] === filter)?.[1];
-      const res = await fetch("/api/export-campaign", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...result, filterLabel }) });
+      const res = await appFetch("/api/export-campaign", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...result, filterLabel }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Erreur ${res.status}`);
       const blob = await res.blob(); const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = `campagne_${result.nom.replace(/[^a-zA-Z0-9_-]+/g, "_")}.xlsx`; a.click(); URL.revokeObjectURL(url);
@@ -687,7 +688,7 @@ function PrecoTab({ result, onToast, session, onTransferToCreer }: { result: Cam
   const exportPreco = async () => {
     setExporting(true);
     try {
-      const res = await fetch("/api/export-preco", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(preco) });
+      const res = await appFetch("/api/export-preco", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(preco) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Erreur ${res.status}`);
       const blob = await res.blob(); const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = `preco_${result.nom.replace(/[^a-zA-Z0-9_-]+/g, "_")}.xlsx`; a.click(); URL.revokeObjectURL(url);
@@ -741,7 +742,7 @@ function PrecoTab({ result, onToast, session, onTransferToCreer }: { result: Cam
         (payload as any).mapping = catalogue.map(p => ({ ref: p.ref, name: p.name, barcode: p.barcode, standardPrice: p.standardPrice, listPrice: p.listPrice, ppc: p.ppc, typProd: p.typProd }));
       } catch { /* fallback : Mapping limité aux articles de la campagne */ }
 
-      const res = await fetch("/api/export-template", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const res = await appFetch("/api/export-template", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Erreur ${res.status}`);
       const blob = await res.blob(); const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = `proposition_${result.nom.replace(/[^a-zA-Z0-9_-]+/g, "_")}.xlsx`; a.click(); URL.revokeObjectURL(url);

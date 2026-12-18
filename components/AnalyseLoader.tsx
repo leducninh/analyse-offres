@@ -10,12 +10,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { EtapeAnalyse } from "@/lib/analyse-campaign";
 import { C } from "@/lib/theme";
+import { asset } from "@/lib/runtime";
 
 // Hauteurs proches des proportions réelles (le tube est plus grand).
 const PRODUCTS = [
-  { src: "/serum-hydratant.png", height: 118 },
-  { src: "/tube-purifiant.png", height: 150 },
-  { src: "/lotion-tonifiante.png", height: 128 },
+  { src: asset("/serum-hydratant.png"), height: 118 },
+  { src: asset("/tube-purifiant.png"), height: 150 },
+  { src: asset("/lotion-tonifiante.png"), height: 128 },
 ];
 const JUMP_S = 1.1;
 const TAU_MS = 2500;
