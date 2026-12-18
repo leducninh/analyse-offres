@@ -13,7 +13,7 @@ Reprise dans Odoo de l'appli web « analyse-offres » :
 Les données de l'appli (anciennes tables Supabase) sont stockées dans les modèles de ce module.
 Les données Odoo (commandes, produits, stock…) sont lues directement, avec les droits de l'utilisateur.
 """,
-    "version": "19.0.1.6.0",
+    "version": "19.0.1.6.1",
     "category": "Sales",
     "author": "Dr. Hauschka France",
     "license": "LGPL-3",
