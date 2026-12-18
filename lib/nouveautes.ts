@@ -12,6 +12,13 @@ export interface Nouveaute {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    version: "1.6.1", date: "Décembre 2026",
+    points: [
+      "Module Odoo : les administrateurs Odoo sont automatiquement administrateurs de l'appli.",
+      "Module Odoo : bouton « Importer depuis Supabase » dans l'appli pour les administrateurs.",
+    ],
+  },
+  {
     version: "1.6.0", date: "Décembre 2026",
     points: [
       "L'appli existe aussi en module Odoo 19 (« Analyse offres ») : elle s'ouvre depuis Odoo, sans nouvelle connexion.",

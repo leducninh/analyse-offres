@@ -303,6 +303,11 @@ export default function Home() {
           <div style={{ fontSize: 11, color: "#475569", marginBottom: 10, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const }}>{session.config.url.replace(/^https?:\/\//, "")}</div>
           {MODE_ODOO && (
             <>
+              {journalOk && (
+                <a href="/odoo/action-wala_analyse_MEA.action_analyse_import_supabase" style={{ width: "100%", marginBottom: 6, padding: "7px 10px", border: "1px solid #3a3d47", borderRadius: 7, fontSize: 12, fontWeight: 600, color: "#9aa3e6", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                  ⇪ Importer depuis Supabase
+                </a>
+              )}
               <a href="/odoo" style={{ width: "100%", marginBottom: 6, padding: "7px 10px", border: "1px solid #3a3d47", borderRadius: 7, fontSize: 12, fontWeight: 600, color: "#9aa3e6", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                 ← Retour à Odoo
               </a>
